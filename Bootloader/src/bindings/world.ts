@@ -114,6 +114,7 @@ export default class WorldBindings extends BaseBindings {
             ScoreContainer?: GameConstructor;
             Score?: GameConstructor;
             Reactor?: GameConstructor;
+            StructureTerminalNode?: GameConstructor;
         };
         const gameConstructors: Record<string, GameConstructor> = {
             StructureContainer,
@@ -157,6 +158,7 @@ export default class WorldBindings extends BaseBindings {
             ScoreContainer: _global.ScoreContainer ?? function() {},
             Score: _global.Score ?? function() {},
             Reactor: _global.Reactor ?? function() {},
+            StructureTerminalNode: _global.StructureTerminalNode ?? function() {},
         }
         this.imports['object'] = {
             getConstructorOf: (x: object) => Object.getPrototypeOf(x).constructor,
@@ -192,6 +194,7 @@ export default class WorldBindings extends BaseBindings {
                 getRoomLinearDistance: (roomName1: string, roomName2: string, continuous?: boolean) => Game.map.getRoomLinearDistance(roomName1, roomName2, continuous),
                 getRoomTerrain: (roomName: string) => Game.map.getRoomTerrain(roomName),
                 getWorldSize: () => Game.map.getWorldSize(),
+                hasTerminalConnection: (roomName1: string, roomName2: string) => (Game.map as { hasTerminalConnection?: (roomName1: string, roomName2: string) => boolean }).hasTerminalConnection?.(roomName1, roomName2) ?? true,
                 getRoomStatus: (roomName: string) => Game.map.getRoomStatus(roomName),
                 getRouteCallbackObject: () => this.routeCallback.bind(this),
             },

@@ -70,6 +70,9 @@ namespace ScreepsDotNet.Native.World
         [JSImport("map.getWorldSize", "game")]
         internal static partial int Native_GetWorldSize();
 
+        [JSImport("map.hasTerminalConnection", "game")]
+        internal static partial bool Native_HasTerminalConnection(string roomName1, string roomName2);
+
         [JSImport("map.getRoomStatus", "game")]
         internal static partial JSObject Native_GetRoomStatus(string roomName);
 
@@ -135,6 +138,9 @@ namespace ScreepsDotNet.Native.World
 
         public int GetWorldSize()
             => Native_GetWorldSize();
+
+        public bool HasTerminalConnection(RoomCoord roomCoord1, RoomCoord roomCoord2)
+            => Native_HasTerminalConnection(roomCoord1.ToString(), roomCoord2.ToString());
 
         public RoomStatus GetRoomStatus(RoomCoord roomCoord)
         {

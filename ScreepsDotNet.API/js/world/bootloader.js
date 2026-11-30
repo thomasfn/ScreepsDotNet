@@ -2509,6 +2509,7 @@ var bootloader = (function (exports) {
           _global$ScoreContaine,
           _global$Score,
           _global$Reactor,
+          _global$StructureTerm,
           _this2 = this;
         _get(_getPrototypeOf(WorldBindings.prototype), "setupImports", this).call(this);
         this.bindingsImport['renew-object'] = this.impRenewObject.bind(this);
@@ -2559,7 +2560,8 @@ var bootloader = (function (exports) {
           ScoreCollector: (_global$ScoreCollecto = _global.ScoreCollector) !== null && _global$ScoreCollecto !== void 0 ? _global$ScoreCollecto : function () {},
           ScoreContainer: (_global$ScoreContaine = _global.ScoreContainer) !== null && _global$ScoreContaine !== void 0 ? _global$ScoreContaine : function () {},
           Score: (_global$Score = _global.Score) !== null && _global$Score !== void 0 ? _global$Score : function () {},
-          Reactor: (_global$Reactor = _global.Reactor) !== null && _global$Reactor !== void 0 ? _global$Reactor : function () {}
+          Reactor: (_global$Reactor = _global.Reactor) !== null && _global$Reactor !== void 0 ? _global$Reactor : function () {},
+          StructureTerminalNode: (_global$StructureTerm = _global.StructureTerminalNode) !== null && _global$StructureTerm !== void 0 ? _global$StructureTerm : function () {}
         };
         this.imports['object'] = {
           getConstructorOf: function getConstructorOf(x) {
@@ -2636,6 +2638,10 @@ var bootloader = (function (exports) {
             },
             getWorldSize: function getWorldSize() {
               return Game.map.getWorldSize();
+            },
+            hasTerminalConnection: function hasTerminalConnection(roomName1, roomName2) {
+              var _Game$map$hasTerminal, _Game$map$hasTerminal2, _Game$map;
+              return (_Game$map$hasTerminal = (_Game$map$hasTerminal2 = (_Game$map = Game.map).hasTerminalConnection) === null || _Game$map$hasTerminal2 === void 0 ? void 0 : _Game$map$hasTerminal2.call(_Game$map, roomName1, roomName2)) !== null && _Game$map$hasTerminal !== void 0 ? _Game$map$hasTerminal : true;
             },
             getRoomStatus: function getRoomStatus(roomName) {
               return Game.map.getRoomStatus(roomName);

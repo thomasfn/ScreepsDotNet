@@ -89,7 +89,7 @@ namespace ScreepsDotNet.API.World
         NoPath = -2
     }
 
-    public readonly struct MapFindRouteOptions
+    public readonly struct MapFindRouteOptions(Func<RoomCoord, RoomCoord, double>? routeCallback = null)
     {
         /// <summary>
         /// This callback accepts two arguments: function(roomName, fromRoomName).
@@ -97,24 +97,13 @@ namespace ScreepsDotNet.API.World
         /// You can use this to do things like prioritize your own rooms, or avoid some rooms.
         /// You can return a floating point cost or Infinity to block the room.
         /// </summary>
-        public readonly Func<RoomCoord, RoomCoord, double>? RouteCallback;
-
-        public MapFindRouteOptions(Func<RoomCoord, RoomCoord, double>? routeCallback = null)
-        {
-            RouteCallback = routeCallback;
-        }
+        public readonly Func<RoomCoord, RoomCoord, double>? RouteCallback = routeCallback;
     }
 
-    public readonly struct MapFindRouteStep
+    public readonly struct MapFindRouteStep(ExitDirection exit, RoomCoord roomCoord)
     {
-        public readonly ExitDirection Exit;
-        public readonly RoomCoord RoomCoord;
-
-        public MapFindRouteStep(ExitDirection exit, RoomCoord roomCoord)
-        {
-            Exit = exit;
-            RoomCoord = roomCoord;
-        }
+        public readonly ExitDirection Exit = exit;
+        public readonly RoomCoord RoomCoord = roomCoord;
     }
 
     public enum RoomStatusType
@@ -137,22 +126,16 @@ namespace ScreepsDotNet.API.World
         Respawn
     }
 
-    public readonly struct RoomStatus
+    public readonly struct RoomStatus(RoomStatusType status, DateTime? timestamp)
     {
         /// <summary>
         /// Room status type
         /// </summary>
-        public readonly RoomStatusType Status;
+        public readonly RoomStatusType Status = status;
         /// <summary>
         /// Status expiration time in milliseconds since UNIX epoch time. This property is null if the status is permanent.
         /// </summary>
-        public readonly DateTime? Timestamp;
-
-        public RoomStatus(RoomStatusType status, DateTime? timestamp)
-        {
-            Status = status;
-            Timestamp = timestamp;
-        }
+        public readonly DateTime? Timestamp = timestamp;
     }
 
     public interface IMap
@@ -233,6 +216,20 @@ namespace ScreepsDotNet.API.World
         /// </summary>
         /// <returns></returns>
         int GetWorldSize();
+
+        /// <summary>
+        /// Check whether terminals in the two rooms can trade with each other in the current tick, using StructureTerminal.send or Game.market.deal.
+        /// Neither room needs vision or a terminal.
+        /// A room is connected to itself and to the rooms that share a side with it.
+        /// Other rooms are connected when each of them shares a side with a room that has an active terminal node, and these two nodes belong to one chain of active nodes in rooms sharing sides.
+        /// The terminal rooms' own nodes do not count, and rooms that only meet at a corner are not joined.
+        /// The chain can't leave the world.
+        /// The result is fixed for the tick: it is based on the nodes that were active at the start of the tick.
+        /// </summary>
+        /// <param name="roomCoord1"></param>
+        /// <param name="roomCoord2"></param>
+        /// <returns></returns>
+        bool HasTerminalConnection(RoomCoord roomCoord1, RoomCoord roomCoord2);
 
         /// <summary>
         /// Gets availablity status of the room with the specified name.
