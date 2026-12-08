@@ -3079,27 +3079,17 @@ var bootloader = (function (exports) {
         var _iterator2 = _createForOfIteratorHelper(keys),
           _step2;
         try {
-          var _loop = function _loop() {
-              var _Object$getOwnPropert;
-              var key = _step2.value;
-              if (key === 'constructor') {
-                return 0; // continue
-              }
-              var value = (_Object$getOwnPropert = Object.getOwnPropertyDescriptor(prototype, key)) === null || _Object$getOwnPropert === void 0 ? void 0 : _Object$getOwnPropert.value;
-              if (typeof value !== 'function') {
-                return 0; // continue
-              }
-              wrappedPrototype[key] = function (thisObj) {
-                for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
-                  args[_key2 - 1] = arguments[_key2];
-                }
-                return value.call.apply(value, [thisObj].concat(args));
-              };
-            },
-            _ret;
           for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
-            _ret = _loop();
-            if (_ret === 0) continue;
+            var _Object$getOwnPropert;
+            var key = _step2.value;
+            if (key === 'constructor') {
+              continue;
+            }
+            var value = (_Object$getOwnPropert = Object.getOwnPropertyDescriptor(prototype, key)) === null || _Object$getOwnPropert === void 0 ? void 0 : _Object$getOwnPropert.value;
+            if (typeof value !== 'function') {
+              continue;
+            }
+            wrappedPrototype[key] = new Function("thisObj", "...args", "return thisObj[".concat(JSON.stringify(key), "](...args);"));
           }
         } catch (err) {
           _iterator2.e(err);

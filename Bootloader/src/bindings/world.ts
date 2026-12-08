@@ -506,7 +506,12 @@ export default class WorldBindings extends BaseBindings {
             if (key === 'constructor') { continue; }
             const value = Object.getOwnPropertyDescriptor(prototype, key)?.value;
             if (typeof value !== 'function') { continue; }
-            wrappedPrototype[key] = (thisObj: object, ...args: unknown[]) => value.call(thisObj, ...args);
+            type WrappedMethod = (thisObj: object, ...args: unknown[]) => unknown;
+            wrappedPrototype[key] = new Function(
+                "thisObj",
+                "...args",
+                `return thisObj[${JSON.stringify(key)}](...args);`,
+            ) as WrappedMethod;
         }
         return wrappedPrototype;
     }
