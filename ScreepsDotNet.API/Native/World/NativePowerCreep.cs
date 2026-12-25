@@ -142,7 +142,7 @@ namespace ScreepsDotNet.Native.World
 
         public PowerCreepClass Class => CacheLifetime(ref classCache) ??= ProxyObject.GetPropertyAsName(Names.ClassName).ParsePowerCreepClass();
 
-        public DateTime? DeleteTime => CachePerTick(ref deleteTimeCache) ??= DateTime.UnixEpoch + TimeSpan.FromSeconds(ProxyObject.GetPropertyAsInt32(Names.DeleteTime));
+        public DateTime? DeleteTime => CachePerTick(ref deleteTimeCache) ??= FetchDeleteTime();
 
         public int Hits => CachePerTick(ref hitsCache) ??= ProxyObject.GetPropertyAsInt32(Names.Hits);
 
@@ -190,6 +190,7 @@ namespace ScreepsDotNet.Native.World
             powersCache = null;
             sayingCache = null;
             shardCache = null;
+            spawnCooldownTimeCache = null;
             ticksToLiveCache = null;
         }
 
@@ -301,7 +302,14 @@ namespace ScreepsDotNet.Native.World
 
         private DateTime? FetchSpawnCooldownTime()
         {
-            var timestamp = ProxyObject.TryGetPropertyAsInt32(Names.SpawnCooldownTimeCache);
+            var timestamp = ProxyObject.TryGetPropertyAsInt32(Names.SpawnCooldownTime);
+            if (timestamp == null) { return null; }
+            return DateTime.UnixEpoch + TimeSpan.FromSeconds(timestamp.Value);
+        }
+
+        private DateTime? FetchDeleteTime()
+        {
+            var timestamp = ProxyObject.TryGetPropertyAsInt32(Names.DeleteTime);
             if (timestamp == null) { return null; }
             return DateTime.UnixEpoch + TimeSpan.FromSeconds(timestamp.Value);
         }

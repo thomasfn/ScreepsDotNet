@@ -107,7 +107,7 @@ namespace ScreepsDotNet.Native.World
         public static readonly Name ClassName = Name.Create("className");
         public static readonly Name PowerCreeps = Name.Create("powerCreeps");
         public static readonly Name DeleteTime = Name.Create("deleteTime");
-        public static readonly Name SpawnCooldownTimeCache = Name.Create("spawnCooldownTimeCache");
+        public static readonly Name SpawnCooldownTime = Name.Create("spawnCooldownTime");
         public static readonly Name Powers = Name.Create("powers");
         public static readonly Name RoomCallback = Name.Create("roomCallback");
         public static readonly Name PlainCost = Name.Create("plainCost");
