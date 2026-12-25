@@ -1,7 +1,7 @@
 import 'fastestsmallesttextencoderdecoder';
 import { ImportTable } from './interop.js';
 import { ScreepsDotNetExports } from './common.js';
-export declare function decompressWasm(compressedBytes: Uint8Array, originalSize: number): Uint8Array;
+export declare function decompressWasm(compressedBytes: Uint8Array, originalSize: number, compression: 'deflate' | 'zstd'): Uint8Array;
 export declare function decodeWasm(encodedWasm: string, originalSize: number, encoding: 'b64' | 'b32768'): Uint8Array;
 type Env = 'world' | 'arena' | 'test';
 export declare class Bootloader {

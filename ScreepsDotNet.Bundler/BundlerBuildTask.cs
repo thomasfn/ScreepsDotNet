@@ -11,6 +11,7 @@ using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
 using Kzrnm.Convert.Base32768;
+using ZstdSharp;
 
 namespace ScreepsDotNet.Bundler
 {
@@ -27,6 +28,9 @@ namespace ScreepsDotNet.Bundler
 
         [Required]
         public bool CompressWasm { get; set; } = false;
+
+        [Required]
+        public string Compression { get; set; } = null!;
 
         [Required]
         public string Encoding { get; set; } = null!;
@@ -74,15 +78,32 @@ namespace ScreepsDotNet.Bundler
             if (CompressWasm)
             {
                 using var memoryStream = new MemoryStream();
-                int originalSize;
-                using (var deflateStream = new DeflateStream(memoryStream, CompressionMode.Compress, true))
+                if (Compression == "zstd")
                 {
-                    using var fileStream = File.OpenRead(WasmFileName);
-                    originalWasmSize = (int)fileStream.Length;
-                    fileStream.CopyTo(deflateStream);
-                    originalSize = (int)fileStream.Position;
+                    int originalSize;
+                    using (var deflateStream = new CompressionStream(memoryStream, level: 15))
+                    {
+                        using var fileStream = File.OpenRead(WasmFileName);
+                        originalWasmSize = (int)fileStream.Length;
+                        fileStream.CopyTo(deflateStream);
+                        originalSize = (int)fileStream.Position;
+                    }
+                    wasmData = memoryStream.ToArray();
+                    mainJsReplacements.Add("WASM_COMPRESSION", "'zstd'");
                 }
-                wasmData = memoryStream.ToArray();
+                else
+                {
+                    int originalSize;
+                    using (var deflateStream = new DeflateStream(memoryStream, CompressionMode.Compress, true))
+                    {
+                        using var fileStream = File.OpenRead(WasmFileName);
+                        originalWasmSize = (int)fileStream.Length;
+                        fileStream.CopyTo(deflateStream);
+                        originalSize = (int)fileStream.Position;
+                    }
+                    wasmData = memoryStream.ToArray();
+                    mainJsReplacements.Add("WASM_COMPRESSION", "'deflate'");
+                }
                 mainJsReplacements.Add("WASM_COMPRESSED", "true");
             }
             else

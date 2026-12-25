@@ -134,6 +134,7 @@
 			WasmFileName="$(InputWasmFile)"
 			Configuration="$(Configuration)"
 			CompressWasm="$(ScreepsCompressWasm)"
+			Compression="$(ScreepsCompression)"
 			Encoding="$(ScreepsEncoding)"
 			CustomInitExportNames="@(ScreepsCustomInitExportNames, ',')"
 			WorldJsFiles="@(ScreepsWorldJsFiles, ',')"

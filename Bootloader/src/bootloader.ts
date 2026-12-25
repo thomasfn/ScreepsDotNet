@@ -8,6 +8,7 @@ import { ScreepsDotNetExports } from './common.js';
 import { MemoryArea, WasmMemoryManager } from './memory.js';
 import BaseBindings from './bindings/base.js';
 import { getBindings } from './bindings/index.js';
+import * as zstddec from './zstddec.js';
 
 const utf8Encoder = new TextEncoder();
 const utf8Decoder = new TextDecoder();
@@ -54,9 +55,13 @@ const JSTYPE_TO_ENUM: Readonly<Record<'undefined' | 'string' | 'number' | 'bigin
     symbol: 7,
 };
 
-export function decompressWasm(compressedBytes: Uint8Array, originalSize: number): Uint8Array {
-    const decompressedBytes = new Uint8Array(originalSize);
-    return fflate.inflateSync(compressedBytes, { out: decompressedBytes });
+export function decompressWasm(compressedBytes: Uint8Array, originalSize: number, compression: 'deflate'|'zstd'): Uint8Array {
+    if (compression === 'zstd') {
+        return zstddec.decompress(compressedBytes, originalSize);
+    } else {
+        const decompressedBytes = new Uint8Array(originalSize);
+        return fflate.inflateSync(compressedBytes, { out: decompressedBytes });
+    }
 }
 
 export function decodeWasm(encodedWasm: string, originalSize: number, encoding: 'b64'|'b32768'): Uint8Array {

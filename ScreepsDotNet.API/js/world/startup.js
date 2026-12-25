@@ -13,7 +13,7 @@ var decompressedRawWasm;
 function decompressWasm() {
     if (/*WASM_COMPRESSED*/) {
         const before = Game.cpu.getUsed();
-        decompressedRawWasm = bootloaderJs.decompressWasm(rawWasm, /*ORIGINAL_WASM_SIZE*/);
+        decompressedRawWasm = bootloaderJs.decompressWasm(rawWasm, /*ORIGINAL_WASM_SIZE*/, /*WASM_COMPRESSION*/);
         const after = Game.cpu.getUsed();
         console.log(`#${Game.time}: INIT decompressed wasm (${after - before}ms)`);
         return;
