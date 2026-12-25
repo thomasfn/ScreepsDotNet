@@ -20,13 +20,21 @@ namespace ScreepsDotNet.Native.World
         { }
     }
 
+    //[JSStruct]
+    //internal partial struct JSEffect
+    //{
+    //    [JSStructField("effect")] public int Effect;
+    //    [JSStructField("level")] public int? Level;
+    //    [JSStructField("ticksRemaining")] public int TicksRemaining;
+    //}
+
     [System.Runtime.Versioning.SupportedOSPlatform("wasi")]
     internal abstract partial class NativeRoomObject : NativeObject, IRoomObject
     {
         #region Imports
 
         [JSImport("getProperty", "__object")]
-        internal static partial JSObject[] Native_GetEffects(JSObject proxyObject, Name key);
+        internal static partial JSObject[]? Native_GetEffects(JSObject proxyObject, Name key);
 
         #endregion
 
@@ -75,6 +83,7 @@ namespace ScreepsDotNet.Native.World
             {
                 positionCache = null;
             }
+            effectsCache = null;
         }
 
         #region User Data
@@ -100,6 +109,7 @@ namespace ScreepsDotNet.Native.World
         private Effect[] FetchEffects()
         {
             var effectsArr = Native_GetEffects(ProxyObject, Names.Effects);
+            if (effectsArr == null) { return []; }
             var result = new Effect[effectsArr.Length];
             try
             {
