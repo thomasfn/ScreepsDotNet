@@ -66,7 +66,7 @@ namespace ScreepsDotNet.Native.World
         internal static partial int Native_Delete(JSObject proxyObject, bool? cancel);
 
         [JSImport("PowerCreep.drop", "game/prototypes/wrapped")]
-        internal static partial int Native_Drop(JSObject proxyObject, int resourceType, int? amount);
+        internal static partial int Native_Drop(JSObject proxyObject, Name resourceType, int? amount);
 
         [JSImport("PowerCreep.enableRoom", "game/prototypes/wrapped")]
         internal static partial int Native_EnableRoom(JSObject proxyObject, JSObject controller);
@@ -108,7 +108,7 @@ namespace ScreepsDotNet.Native.World
         internal static partial int Native_Suicide(JSObject proxyObject);
 
         [JSImport("PowerCreep.transfer", "game/prototypes/wrapped")]
-        internal static partial int Native_Transfer(JSObject proxyObject, JSObject target, int resourceType, int? amount);
+        internal static partial int Native_Transfer(JSObject proxyObject, JSObject target, Name resourceType, int? amount);
 
         [JSImport("PowerCreep.upgrade", "game/prototypes/wrapped")]
         internal static partial int Native_Upgrade(JSObject proxyObject, int power);
@@ -117,7 +117,7 @@ namespace ScreepsDotNet.Native.World
         internal static partial int Native_UsePower(JSObject proxyObject, int power, JSObject? target);
 
         [JSImport("PowerCreep.withdraw", "game/prototypes/wrapped")]
-        internal static partial int Native_Withdraw(JSObject proxyObject, JSObject target, int resourceType, int? amount);
+        internal static partial int Native_Withdraw(JSObject proxyObject, JSObject target, Name resourceType, int? amount);
 
         #endregion
 
@@ -218,7 +218,7 @@ namespace ScreepsDotNet.Native.World
             => (PowerCreepDeleteResult)Native_Delete(ProxyObject, cancel);
 
         public PowerCreepDropResult Drop(ResourceType resourceType, int? amount = null)
-            => (PowerCreepDropResult)Native_Drop(ProxyObject, (int)resourceType, amount);
+            => (PowerCreepDropResult)Native_Drop(ProxyObject, resourceType.ToJS(), amount);
 
         public PowerCreepEnableRoomResult EnableRoom(IStructureController controller)
             => (PowerCreepEnableRoomResult)Native_EnableRoom(ProxyObject, controller.ToJS());
@@ -279,10 +279,10 @@ namespace ScreepsDotNet.Native.World
             => (PowerCreepSuicideResult)Native_Suicide(ProxyObject);
 
         public PowerCreepTransferResult Transfer(ICreep target, ResourceType resourceType, int? amount = null)
-            => (PowerCreepTransferResult)Native_Transfer(ProxyObject, target.ToJS(), (int)resourceType, amount);
+            => (PowerCreepTransferResult)Native_Transfer(ProxyObject, target.ToJS(), resourceType.ToJS(), amount);
 
         public PowerCreepTransferResult Transfer(IStructure target, ResourceType resourceType, int? amount = null)
-            => (PowerCreepTransferResult)Native_Transfer(ProxyObject, target.ToJS(), (int)resourceType, amount);
+            => (PowerCreepTransferResult)Native_Transfer(ProxyObject, target.ToJS(), resourceType.ToJS(), amount);
 
         public PowerCreepUpgradeResult Upgrade(PowerType power)
             => (PowerCreepUpgradeResult)Native_Upgrade(ProxyObject, (int)power);
@@ -291,10 +291,10 @@ namespace ScreepsDotNet.Native.World
             => (PowerCreepUsePowerResult)Native_UsePower(ProxyObject, (int)power, target?.ToJS());
 
         public PowerCreepWithdrawResult Withdraw(IStructure target, ResourceType resourceType, int? amount = null)
-            => (PowerCreepWithdrawResult)Native_Withdraw(ProxyObject, target.ToJS(), (int)resourceType, amount);
+            => (PowerCreepWithdrawResult)Native_Withdraw(ProxyObject, target.ToJS(), resourceType.ToJS(), amount);
 
         public PowerCreepWithdrawResult Withdraw(ITombstone target, ResourceType resourceType, int? amount = null)
-            => (PowerCreepWithdrawResult)Native_Withdraw(ProxyObject, target.ToJS(), (int)resourceType, amount);
+            => (PowerCreepWithdrawResult)Native_Withdraw(ProxyObject, target.ToJS(), resourceType.ToJS(), amount);
 
         private Dictionary<PowerType, PowerState> FetchPowers()
         {
